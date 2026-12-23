@@ -1,0 +1,13 @@
+compteur_id,site_id,usage,date_pose
+CH-01,LYO,chauffage,2019-03-01
+EC-01,LYO,eclairage,2019-03-01
+IT-01,LYO,informatique,2021-09-15
+CH-02,NAN,chauffage,2018-11-20
+IT-02,NAN,informatique,2020-02-03
+CH-03,LIL,chauffage,2017-10-02
+EC-03,LIL,eclairage,2017-10-02
+AU-03,LIL,autre,2022-06-01
+CH-04,BRE,chauffage,2019-09-16
+EC-04,BRE,eclairage,2019-09-16
+CL-05,MPL,climatisation,2021-04-12
+IT-05,MPL,informatique,2020-01-06

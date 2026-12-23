@@ -1,0 +1,42 @@
+{
+  "sites": {
+    "serde": "csv",
+    "colonnes": [
+      ["site_id", "string"],
+      ["nom", "string"],
+      ["ville", "string"],
+      ["surface_m2", "int"],
+      ["objectif_mensuel_kwh", "int"]
+    ]
+  },
+  "compteurs": {
+    "serde": "simple",
+    "colonnes": [
+      ["compteur_id", "string"],
+      ["site_id", "string"],
+      ["usage", "string"],
+      ["date_pose", "date"]
+    ]
+  },
+  "releves": {
+    "serde": "simple",
+    "colonnes": [
+      ["compteur_id", "string"],
+      ["date", "date"],
+      ["kwh", "double"],
+      ["kwh_heures_creuses", "double"]
+    ]
+  },
+  "bilans_mensuels": {
+    "serde": "csv",
+    "colonnes": [
+      ["site_id", "string"],
+      ["mois", "string"],
+      ["conso_totale_kwh", "double"],
+      ["compteur_max_conso", "string"],
+      ["compteur_max_heures_creuses", "string"],
+      ["libelle", "string"],
+      ["date_ingestion", "string"]
+    ]
+  }
+}

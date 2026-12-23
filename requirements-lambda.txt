@@ -1,0 +1,3 @@
+# Dépendances embarquées dans l'image des deux fonctions Lambda.
+# Tout le reste vient de la bibliothèque standard : rien à installer de plus.
+boto3>=1.40,<2

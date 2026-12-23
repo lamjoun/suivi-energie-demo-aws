@@ -1,0 +1,355 @@
+{
+  "projet": "suivi-energie-demo",
+  "description": "Cas de test du suivi énergétique. Format neutre, indépendant du langage et de la plateforme.",
+  "cas": [
+    {
+      "id": "nominal-deux-sites",
+      "type": "nominal",
+      "description": "Deux sites valides : total, compteur le plus consommateur, compteur le plus consommateur en heures creuses, libellé",
+      "entree": {
+        "fichier": [
+          {
+            "site": "Lyon",
+            "objectifMensuelKwh": 2500,
+            "compteurs": [
+              {
+                "compteur": "CH-01",
+                "usage": "chauffage",
+                "kwh": 1200,
+                "kwhHeuresCreuses": 500,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "EC-01",
+                "usage": "eclairage",
+                "kwh": 300,
+                "kwhHeuresCreuses": 40,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "IT-01",
+                "usage": "informatique",
+                "kwh": 700,
+                "kwhHeuresCreuses": 550,
+                "joursReleves": 30
+              }
+            ]
+          },
+          {
+            "site": "Nantes",
+            "objectifMensuelKwh": 1800,
+            "compteurs": [
+              {
+                "compteur": "CH-02",
+                "usage": "chauffage",
+                "kwh": 800,
+                "kwhHeuresCreuses": 300,
+                "joursReleves": 31
+              },
+              {
+                "compteur": "IT-02",
+                "usage": "informatique",
+                "kwh": 950,
+                "kwhHeuresCreuses": 400,
+                "joursReleves": 31
+              }
+            ]
+          }
+        ],
+        "libelles": {
+          "Lyon": "Siège Lyon Part-Dieu",
+          "Nantes": "Agence Nantes"
+        }
+      },
+      "sortie_attendue": {
+        "lignes_ecrites": [
+          {
+            "site": "Lyon",
+            "objectifMensuelKwh": 2500,
+            "consoTotaleKwh": 2200,
+            "libelle": "Siège Lyon Part-Dieu",
+            "compteurMaxConso": {
+              "compteur": "CH-01",
+              "usage": "chauffage",
+              "kwh": 1200,
+              "joursReleves": 30
+            },
+            "compteurMaxHeuresCreuses": {
+              "compteur": "IT-01",
+              "usage": "informatique",
+              "kwhHeuresCreuses": 550,
+              "joursReleves": 30
+            }
+          },
+          {
+            "site": "Nantes",
+            "objectifMensuelKwh": 1800,
+            "consoTotaleKwh": 1750,
+            "libelle": "Agence Nantes",
+            "compteurMaxConso": {
+              "compteur": "IT-02",
+              "usage": "informatique",
+              "kwh": 950,
+              "joursReleves": 31
+            },
+            "compteurMaxHeuresCreuses": {
+              "compteur": "IT-02",
+              "usage": "informatique",
+              "kwhHeuresCreuses": 400,
+              "joursReleves": 31
+            }
+          }
+        ]
+      },
+      "tolerance": "dateIngestion présente sur chaque ligne mais non comparée ; ordre des lignes = ordre du fichier"
+    },
+    {
+      "id": "limite-egalite",
+      "type": "limite",
+      "description": "Deux compteurs à égalité : le premier du fichier l'emporte",
+      "entree": {
+        "fichier": [
+          {
+            "site": "Brest",
+            "objectifMensuelKwh": 1000,
+            "compteurs": [
+              {
+                "compteur": "A-01",
+                "usage": "chauffage",
+                "kwh": 500,
+                "kwhHeuresCreuses": 100,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "B-01",
+                "usage": "informatique",
+                "kwh": 500,
+                "kwhHeuresCreuses": 100,
+                "joursReleves": 30
+              }
+            ]
+          }
+        ],
+        "libelles": {
+          "Brest": "Agence Brest"
+        }
+      },
+      "sortie_attendue": {
+        "lignes_ecrites": [
+          {
+            "site": "Brest",
+            "objectifMensuelKwh": 1000,
+            "consoTotaleKwh": 1000,
+            "libelle": "Agence Brest",
+            "compteurMaxConso": {
+              "compteur": "A-01",
+              "usage": "chauffage",
+              "kwh": 500,
+              "joursReleves": 30
+            },
+            "compteurMaxHeuresCreuses": {
+              "compteur": "A-01",
+              "usage": "chauffage",
+              "kwhHeuresCreuses": 100,
+              "joursReleves": 30
+            }
+          }
+        ]
+      },
+      "tolerance": "dateIngestion présente sur chaque ligne mais non comparée"
+    },
+    {
+      "id": "erreur-site-sans-compteur",
+      "type": "erreur",
+      "description": "Un site sans compteur : tout le fichier est rejeté, rien n'est écrit",
+      "entree": {
+        "fichier": [
+          {
+            "site": "Lyon",
+            "objectifMensuelKwh": 2500,
+            "compteurs": [
+              {
+                "compteur": "CH-01",
+                "usage": "chauffage",
+                "kwh": 1200,
+                "kwhHeuresCreuses": 500,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "EC-01",
+                "usage": "eclairage",
+                "kwh": 300,
+                "kwhHeuresCreuses": 40,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "IT-01",
+                "usage": "informatique",
+                "kwh": 700,
+                "kwhHeuresCreuses": 550,
+                "joursReleves": 30
+              }
+            ]
+          },
+          {
+            "site": "Rennes",
+            "objectifMensuelKwh": 900,
+            "compteurs": []
+          }
+        ],
+        "libelles": {
+          "Lyon": "Siège Lyon Part-Dieu",
+          "Nantes": "Agence Nantes",
+          "Rennes": "Agence Rennes"
+        }
+      },
+      "sortie_attendue": {
+        "erreur": "donnees_invalides",
+        "details": [
+          "Rennes : aucun compteur"
+        ],
+        "lignes_ecrites": []
+      },
+      "tolerance": "texte exact des messages libre, à condition que chaque erreur attendue y figure"
+    },
+    {
+      "id": "erreur-kwh-invalides",
+      "type": "erreur",
+      "description": "kWh négatif et heures creuses supérieures au total : rejet avec la liste des erreurs",
+      "entree": {
+        "fichier": [
+          {
+            "site": "Lille",
+            "objectifMensuelKwh": 1200,
+            "compteurs": [
+              {
+                "compteur": "CH-03",
+                "usage": "chauffage",
+                "kwh": -50,
+                "kwhHeuresCreuses": 0,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "IT-03",
+                "usage": "informatique",
+                "kwh": 400,
+                "kwhHeuresCreuses": 450,
+                "joursReleves": 30
+              }
+            ]
+          }
+        ],
+        "libelles": {
+          "Lille": "Agence Lille"
+        }
+      },
+      "sortie_attendue": {
+        "erreur": "donnees_invalides",
+        "details": [
+          "Lille / CH-03 : kWh négatif",
+          "Lille / IT-03 : heures creuses supérieures au total"
+        ],
+        "lignes_ecrites": []
+      },
+      "tolerance": "texte exact des messages libre, à condition que chaque erreur attendue y figure"
+    },
+    {
+      "id": "erreur-libelle-absent",
+      "type": "erreur",
+      "description": "Aucun libellé fourni pour un site : rejet avec un message qui nomme le site",
+      "entree": {
+        "fichier": [
+          {
+            "site": "Lyon",
+            "objectifMensuelKwh": 2500,
+            "compteurs": [
+              {
+                "compteur": "CH-01",
+                "usage": "chauffage",
+                "kwh": 1200,
+                "kwhHeuresCreuses": 500,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "EC-01",
+                "usage": "eclairage",
+                "kwh": 300,
+                "kwhHeuresCreuses": 40,
+                "joursReleves": 30
+              },
+              {
+                "compteur": "IT-01",
+                "usage": "informatique",
+                "kwh": 700,
+                "kwhHeuresCreuses": 550,
+                "joursReleves": 30
+              }
+            ]
+          },
+          {
+            "site": "Nantes",
+            "objectifMensuelKwh": 1800,
+            "compteurs": [
+              {
+                "compteur": "CH-02",
+                "usage": "chauffage",
+                "kwh": 800,
+                "kwhHeuresCreuses": 300,
+                "joursReleves": 31
+              },
+              {
+                "compteur": "IT-02",
+                "usage": "informatique",
+                "kwh": 950,
+                "kwhHeuresCreuses": 400,
+                "joursReleves": 31
+              }
+            ]
+          }
+        ],
+        "libelles": {
+          "Lyon": "Siège Lyon Part-Dieu"
+        }
+      },
+      "sortie_attendue": {
+        "erreur": "libelle_absent",
+        "details": [
+          "Nantes : aucun libellé fourni"
+        ],
+        "lignes_ecrites": []
+      },
+      "tolerance": "texte exact des messages libre, à condition que chaque erreur attendue y figure"
+    },
+    {
+      "id": "erreur-site-sans-nom",
+      "type": "erreur",
+      "description": "Un site au nom vide : rejet",
+      "entree": {
+        "fichier": [
+          {
+            "site": "",
+            "objectifMensuelKwh": 500,
+            "compteurs": [
+              {
+                "compteur": "X-01",
+                "usage": "chauffage",
+                "kwh": 100,
+                "kwhHeuresCreuses": 20,
+                "joursReleves": 30
+              }
+            ]
+          }
+        ],
+        "libelles": {}
+      },
+      "sortie_attendue": {
+        "erreur": "donnees_invalides",
+        "details": [
+          "ligne 1 : nom de site vide"
+        ],
+        "lignes_ecrites": []
+      },
+      "tolerance": "texte exact des messages libre, à condition que chaque erreur attendue y figure"
+    }
+  ]
+}

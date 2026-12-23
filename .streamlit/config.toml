@@ -1,0 +1,7 @@
+# La page peut créer et supprimer la démo : elle reste visible de ce poste seul.
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false

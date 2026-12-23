@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suivi-energie-demo"
+version = "0.1.0"
+description = "Démo de suivi de la consommation électrique sur AWS, par dépôt de fichiers CSV."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.40,<2",
+]
+
+[project.optional-dependencies]
+# duckdb et sqlglot ne servent qu'aux tests : ils simulent Athena hors AWS
+# et vérifient que le SQL produit reste valide en dialecte Trino.
+dev = [
+    "duckdb>=1.1,<2",
+    "pytest>=8.3,<10",
+    "sqlglot>=30,<31",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"

@@ -1,0 +1,21 @@
+# Contexte de construction de l'image Lambda : seuls requirements-lambda.txt
+# et src/suivi_energie sont copiés. Tout le reste alourdirait l'envoi au démon.
+.git
+.github
+.streamlit
+streamlit
+infra
+tests
+scripts
+docs
+data
+*.md
+.tmp-tests
+.pytest_cache
+__pycache__
+*.py[cod]
+*.egg-info
+.venv
+venv
+.env
+.env.*

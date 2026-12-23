@@ -1,0 +1,45 @@
+# Bouton 2 : supprimer la démo et ses données. Le socle reste en place.
+name: 2. Supprimer de AWS
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Écris SUPPRIMER pour effacer l'application et ses données
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws
+  cancel-in-progress: false
+
+jobs:
+  supprimer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CONFIRMATION: ${{ inputs.confirmation }}
+    steps:
+      - name: Vérifier la confirmation
+        run: |
+          if [ "$CONFIRMATION" != "SUPPRIMER" ]; then
+            echo "Confirmation incorrecte : rien n'a été supprimé."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Obtenir un accès temporaire à AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.ROLE_AWS }}
+          aws-region: eu-west-3
+      - name: Supprimer l'application et ses données
+        run: bash infra/ci.sh supprimer

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.tmp-tests/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets et configuration locale
+.env
+.env.*
+*.pem
+*.key
+
+# Terraform (le fichier .terraform.lock.hcl, lui, se versionne)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Données d'exécution locales, jamais versionnées. Seul le jeu de référence
+# annuel de data/reference/ est versionné pour la démonstration.
+data/**
+!data/**/
+!data/reference/*.csv
+
+# Outils
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

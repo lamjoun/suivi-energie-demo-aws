@@ -1,0 +1,11 @@
+# CodeBuild : les mêmes commandes que GitHub Actions, lancées à la main.
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.13
+  build:
+    commands:
+      - if [ "$ACTION" = "creer" ]; then bash infra/ci.sh tests; fi
+      - bash infra/ci.sh "$ACTION"

@@ -1,0 +1,10 @@
+# Image commune aux deux fonctions Lambda. Terraform choisit le point d'entrée.
+# docker buildx build --platform linux/amd64 --provenance=false -f Dockerfile.lambda .
+FROM public.ecr.aws/lambda/python:3.13
+
+COPY requirements-lambda.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-lambda.txt
+
+COPY src/suivi_energie ${LAMBDA_TASK_ROOT}/suivi_energie
+
+CMD ["suivi_energie.aws.fonctions.api"]
